@@ -1,0 +1,26 @@
+# Render > New > Blueprint > choose this repository.
+# Values marked sync: false are asked for in the dashboard.
+services:
+  - type: web
+    name: diic-api
+    runtime: node
+    plan: free # sleeps after 15 idle minutes; choose starter to keep it awake
+    region: singapore # closest to Delhi
+    buildCommand: npm ci --include=dev && npm run build -w server
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BEHIND_PROXY
+        value: "true"
+      - key: SITE_ORIGINS # every address the site is served from, comma separated
+        value: https://diic-website.vercel.app
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

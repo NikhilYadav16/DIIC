@@ -1,0 +1,28 @@
+{
+  "name": "diic-platform",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Delhi Innovation and Incubation Centre website: React + Three.js client, Express + MongoDB API",
+  "type": "module",
+  "engines": {
+    "node": "22.x || 24.x"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,yellow \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client && npm run build -w server",
+    "start": "npm start -w server",
+    "typecheck": "npm run typecheck -w shared && npm run typecheck -w server && npm run typecheck -w client",
+    "test": "npm test -w server",
+    "admin:create": "npm run admin:create -w server",
+    "formations": "npm run formations -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "^5.9.3"
+  }
+}

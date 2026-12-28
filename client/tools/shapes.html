@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Shapes</title>
+<!--
+  Preview of every 3D shape, and the source of the still images in public/posters.
+  Run `npm run dev`, open http://localhost:5173/tools/shapes.html, edit scripts/build-formations.mjs,
+  run `npm run formations` and reload. "Download stills" saves one .webp per shape for public/posters.
+-->
+<style>
+  body { margin: 0; padding: 1rem; background: #e9eff8; font: 16px system-ui; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  figure { margin: 0; text-align: center; } img { width: 100%; }
+</style>
+<button id="save">Download stills</button>
+<div id="grid"></div>
+<script type="module">
+  import { StageEngine } from "/src/stage/engine.ts";
+  const names = "emblem rocket steps network gears cap sprout book calendar envelope megaphone camera trophy document globe star target eye shield clock".split(" ");
+  const canvas = document.createElement("canvas");
+  const engine = new StageEngine(canvas, { tiles: 2000, maxDpr: 1, shadows: true, idleFor: 0 }, true);
+  const stills = (window.stills = {});
+  for (const name of names) {
+    stills[name] = await engine.still(name, 800);
+    const f = document.createElement("figure");
+    f.innerHTML = `<img src="${stills[name]}"><figcaption>${name}</figcaption>`;
+    grid.append(f);
+  }
+  save.onclick = () => { for (const [n, href] of Object.entries(stills)) Object.assign(document.createElement("a"), { href, download: `${n}.webp` }).click(); };
+  document.title = "done";
+</script>
