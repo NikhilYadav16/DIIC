@@ -14,8 +14,9 @@ services:
         value: production
       - key: BEHIND_PROXY
         value: "true"
-      - key: SITE_ORIGINS # every address the site is served from, comma separated
-        value: https://diic-website.vercel.app
+      # Every address the site is served from, comma separated. Kept in the dashboard, so a push never resets it.
+      - key: SITE_ORIGINS
+        sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: MONGODB_URI
